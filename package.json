@@ -1,0 +1,38 @@
+{
+  "name": "htmx-transition-manager",
+  "version": "1.0.0",
+  "description": "Declarative CSS transitions for HTMX content swapping",
+  "main": "transition-manager.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "htmx",
+    "extension",
+    "transitions",
+    "animations",
+    "css",
+    "swap",
+    "declarative",
+    "hypermedia"
+  ],
+  "author": "ecbalarain",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ecbalarain/htmx-transition-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ecbalarain/htmx-transition-manager/issues"
+  },
+  "homepage": "https://github.com/ecbalarain/htmx-transition-manager#readme",
+  "peerDependencies": {
+    "htmx.org": ">=1.9.0"
+  },
+  "files": [
+    "transition-manager.js",
+    "transitions.css",
+    "README.md",
+    "LICENSE"
+  ]
+}

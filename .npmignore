@@ -1,0 +1,10 @@
+# .npmignore - files to exclude from NPM package
+
+demo.html
+.git/
+.gitignore
+.vscode/
+.idea/
+*.log
+CONTRIBUTING.md
+README-SHORT.md

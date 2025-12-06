@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTMX Transition Manager - Demo</title>
+    <script src="https://unpkg.com/htmx.org@2.0.0"></script>
+    <script src="transition-manager.js"></script>
+    <link rel="stylesheet" href="transitions.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 2rem;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #2563eb;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        h2 {
+            color: #1e40af;
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .demo-item {
+            background: #f9fafb;
+            padding: 1.5rem;
+            border-radius: 6px;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .demo-item h3 {
+            font-size: 0.875rem;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.5rem;
+        }
+        
+        button {
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            transition: background 0.2s;
+        }
+        
+        button:hover {
+            background: #1d4ed8;
+        }
+        
+        button.delete {
+            background: #dc2626;
+        }
+        
+        button.delete:hover {
+            background: #b91c1c;
+        }
+        
+        .box {
+            background: #dbeafe;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-top: 1rem;
+            color: #1e40af;
+        }
+        
+        .todo-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.75rem;
+            background: white;
+            border: 1px solid #e5e7eb;
+            border-radius: 4px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .todo-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+        }
+        
+        .todo-item span {
+            flex: 1;
+        }
+        
+        .todo-item button {
+            padding: 0.25rem 0.75rem;
+            font-size: 0.75rem;
+        }
+        
+        code {
+            background: #f3f4f6;
+            padding: 0.125rem 0.375rem;
+            border-radius: 3px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.875em;
+        }
+    </style>
+</head>
+<body hx-ext="transition-manager">
+    <div class="container">
+        <h1>🎭 HTMX Transition Manager</h1>
+        <p class="subtitle">Declarative CSS transitions for HTMX content swapping</p>
+        
+        <div class="section">
+            <h2>Fade Transition</h2>
+            <p>Simple opacity fade effect</p>
+            <button 
+                hx-get="/demo-content?type=fade"
+                hx-target="#fade-target"
+                hx-swap="innerHTML"
+                transition-out="fade"
+                transition-in="fade"
+                transition-duration="300ms">
+                Swap Content (Fade)
+            </button>
+            <div id="fade-target" class="box">Original content - click to fade</div>
+        </div>
+        
+        <div class="section">
+            <h2>Slide Animations</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Slide Up</h3>
+                    <button 
+                        hx-get="/demo-content?type=slideUp"
+                        hx-target="#slideup-target"
+                        transition-out="fade"
+                        transition-in="slideUp">
+                        Swap
+                    </button>
+                    <div id="slideup-target" class="box">Slides up when entering</div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Slide Down</h3>
+                    <button 
+                        hx-get="/demo-content?type=slideDown"
+                        hx-target="#slidedown-target"
+                        transition-out="fade"
+                        transition-in="slideDown">
+                        Swap
+                    </button>
+                    <div id="slidedown-target" class="box">Slides down when entering</div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Slide Left</h3>
+                    <button 
+                        hx-get="/demo-content?type=slideLeft"
+                        hx-target="#slideleft-target"
+                        transition-out="slideLeft"
+                        transition-in="slideLeft">
+                        Swap
+                    </button>
+                    <div id="slideleft-target" class="box">Slides left</div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Slide Right</h3>
+                    <button 
+                        hx-get="/demo-content?type=slideRight"
+                        hx-target="#slideright-target"
+                        transition-out="slideRight"
+                        transition-in="slideRight">
+                        Swap
+                    </button>
+                    <div id="slideright-target" class="box">Slides right</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Scale & Zoom</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Scale</h3>
+                    <button 
+                        hx-get="/demo-content?type=scale"
+                        hx-target="#scale-target"
+                        transition-out="scale"
+                        transition-in="scale">
+                        Swap
+                    </button>
+                    <div id="scale-target" class="box">Subtle scale effect</div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Zoom</h3>
+                    <button 
+                        hx-get="/demo-content?type=zoom"
+                        hx-target="#zoom-target"
+                        transition-out="zoom"
+                        transition-in="zoom">
+                        Swap
+                    </button>
+                    <div id="zoom-target" class="box">Zoom to/from zero</div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Bounce</h3>
+                    <button 
+                        hx-get="/demo-content?type=bounce"
+                        hx-target="#bounce-target"
+                        transition-out="bounce"
+                        transition-in="bounce">
+                        Swap
+                    </button>
+                    <div id="bounce-target" class="box">Bouncy scale</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Advanced Effects</h2>
+            <div class="demo-grid">
+                <div class="demo-item">
+                    <h3>Flip</h3>
+                    <button 
+                        hx-get="/demo-content?type=flip"
+                        hx-target="#flip-target"
+                        transition-out="flip"
+                        transition-in="flip">
+                        Swap
+                    </button>
+                    <div id="flip-target" class="box">3D flip effect</div>
+                </div>
+                
+                <div class="demo-item">
+                    <h3>Collapse</h3>
+                    <button 
+                        hx-get="/demo-content?type=collapse"
+                        hx-target="#collapse-target"
+                        transition-out="collapse"
+                        transition-in="collapse">
+                        Swap
+                    </button>
+                    <div id="collapse-target" class="box">Height-based collapse</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2>Todo List Example</h2>
+            <p>Delete items with slide-left animation, toggle with fade</p>
+            <div id="todo-list">
+                <div class="todo-item">
+                    <input type="checkbox">
+                    <span>Buy groceries</span>
+                    <button 
+                        class="delete"
+                        hx-delete="/delete-todo?id=1"
+                        hx-target="closest .todo-item"
+                        hx-swap="outerHTML"
+                        transition-out="slideLeft"
+                        transition-duration="250ms">
+                        Delete
+                    </button>
+                </div>
+                <div class="todo-item">
+                    <input type="checkbox">
+                    <span>Walk the dog</span>
+                    <button 
+                        class="delete"
+                        hx-delete="/delete-todo?id=2"
+                        hx-target="closest .todo-item"
+                        hx-swap="outerHTML"
+                        transition-out="slideLeft"
+                        transition-duration="250ms">
+                        Delete
+                    </button>
+                </div>
+                <div class="todo-item">
+                    <input type="checkbox">
+                    <span>Finish project</span>
+                    <button 
+                        class="delete"
+                        hx-delete="/delete-todo?id=3"
+                        hx-target="closest .todo-item"
+                        hx-swap="outerHTML"
+                        transition-out="slideLeft"
+                        transition-duration="250ms">
+                        Delete
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Mock server responses
+        let counter = 0;
+        
+        document.body.addEventListener('htmx:configRequest', function(evt) {
+            // Simulate server response with mock data
+            evt.detail.headers['X-Mock-Response'] = 'true';
+        });
+        
+        // Mock GET requests
+        document.body.addEventListener('htmx:beforeRequest', function(evt) {
+            const xhr = evt.detail.xhr;
+            const path = evt.detail.pathInfo.requestPath;
+            
+            if (path.includes('/demo-content')) {
+                evt.preventDefault();
+                counter++;
+                const type = new URLSearchParams(path.split('?')[1]).get('type');
+                const response = `<div class="box">New content ${counter} - ${type}</div>`;
+                
+                setTimeout(() => {
+                    const fakeXHR = {
+                        status: 200,
+                        responseText: response,
+                        getResponseHeader: () => null,
+                        getAllResponseHeaders: () => ''
+                    };
+                    
+                    // Trigger swap manually
+                    evt.detail.target.innerHTML = response;
+                    htmx.trigger(evt.detail.target, 'htmx:afterSwap', {});
+                }, 100);
+            }
+        });
+        
+        // Mock DELETE requests
+        document.body.addEventListener('htmx:beforeRequest', function(evt) {
+            const xhr = evt.detail.xhr;
+            const path = evt.detail.pathInfo.requestPath;
+            
+            if (path.includes('/delete-todo')) {
+                evt.preventDefault();
+                
+                setTimeout(() => {
+                    const target = evt.detail.target;
+                    if (target) {
+                        target.remove();
+                    }
+                }, 50);
+            }
+        });
+    </script>
+</body>
+</html>

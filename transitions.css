@@ -1,0 +1,392 @@
+/**
+ * HTMX Transition Manager - CSS Animations
+ * Provides predefined transitions for the transition-manager extension
+ */
+
+/* ============================================
+   Base Transition Classes
+   ============================================ */
+
+.htmx-transition-in,
+.htmx-transition-out {
+    animation-fill-mode: both;
+    animation-timing-function: ease-in-out;
+}
+
+/* ============================================
+   FADE Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-fade {
+    animation-name: htmx-fade-out;
+}
+
+.htmx-transition-in.htmx-transition-fade {
+    animation-name: htmx-fade-in;
+}
+
+@keyframes htmx-fade-out {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes htmx-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* ============================================
+   SLIDE UP Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-slideUp {
+    animation-name: htmx-slide-up-out;
+}
+
+.htmx-transition-in.htmx-transition-slideUp {
+    animation-name: htmx-slide-up-in;
+}
+
+@keyframes htmx-slide-up-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+}
+
+@keyframes htmx-slide-up-in {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   SLIDE DOWN Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-slideDown {
+    animation-name: htmx-slide-down-out;
+}
+
+.htmx-transition-in.htmx-transition-slideDown {
+    animation-name: htmx-slide-down-in;
+}
+
+@keyframes htmx-slide-down-out {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+}
+
+@keyframes htmx-slide-down-in {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   SLIDE LEFT Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-slideLeft {
+    animation-name: htmx-slide-left-out;
+}
+
+.htmx-transition-in.htmx-transition-slideLeft {
+    animation-name: htmx-slide-left-in;
+}
+
+@keyframes htmx-slide-left-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+}
+
+@keyframes htmx-slide-left-in {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   SLIDE RIGHT Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-slideRight {
+    animation-name: htmx-slide-right-out;
+}
+
+.htmx-transition-in.htmx-transition-slideRight {
+    animation-name: htmx-slide-right-in;
+}
+
+@keyframes htmx-slide-right-out {
+    from {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    to {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+}
+
+@keyframes htmx-slide-right-in {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================================
+   SCALE Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-scale {
+    animation-name: htmx-scale-out;
+}
+
+.htmx-transition-in.htmx-transition-scale {
+    animation-name: htmx-scale-in;
+}
+
+@keyframes htmx-scale-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+}
+
+@keyframes htmx-scale-in {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   SCALE UP Transitions (grow/shrink)
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-scaleUp {
+    animation-name: htmx-scale-up-out;
+}
+
+.htmx-transition-in.htmx-transition-scaleUp {
+    animation-name: htmx-scale-up-in;
+}
+
+@keyframes htmx-scale-up-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(1.05);
+    }
+}
+
+@keyframes htmx-scale-up-in {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   FLIP Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-flip {
+    animation-name: htmx-flip-out;
+}
+
+.htmx-transition-in.htmx-transition-flip {
+    animation-name: htmx-flip-in;
+}
+
+@keyframes htmx-flip-out {
+    from {
+        opacity: 1;
+        transform: rotateX(0deg);
+    }
+    to {
+        opacity: 0;
+        transform: rotateX(90deg);
+    }
+}
+
+@keyframes htmx-flip-in {
+    from {
+        opacity: 0;
+        transform: rotateX(-90deg);
+    }
+    to {
+        opacity: 1;
+        transform: rotateX(0deg);
+    }
+}
+
+/* ============================================
+   ZOOM Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-zoom {
+    animation-name: htmx-zoom-out;
+}
+
+.htmx-transition-in.htmx-transition-zoom {
+    animation-name: htmx-zoom-in;
+}
+
+@keyframes htmx-zoom-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0);
+    }
+}
+
+@keyframes htmx-zoom-in {
+    from {
+        opacity: 0;
+        transform: scale(0);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================
+   COLLAPSE Transitions (height-based)
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-collapse {
+    animation-name: htmx-collapse-out;
+    overflow: hidden;
+}
+
+.htmx-transition-in.htmx-transition-collapse {
+    animation-name: htmx-collapse-in;
+    overflow: hidden;
+}
+
+@keyframes htmx-collapse-out {
+    from {
+        opacity: 1;
+        max-height: 500px;
+        transform: scaleY(1);
+    }
+    to {
+        opacity: 0;
+        max-height: 0;
+        transform: scaleY(0);
+    }
+}
+
+@keyframes htmx-collapse-in {
+    from {
+        opacity: 0;
+        max-height: 0;
+        transform: scaleY(0);
+    }
+    to {
+        opacity: 1;
+        max-height: 500px;
+        transform: scaleY(1);
+    }
+}
+
+/* ============================================
+   BOUNCE Transitions
+   ============================================ */
+
+.htmx-transition-out.htmx-transition-bounce {
+    animation-name: htmx-bounce-out;
+    animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+.htmx-transition-in.htmx-transition-bounce {
+    animation-name: htmx-bounce-in;
+    animation-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+}
+
+@keyframes htmx-bounce-out {
+    from {
+        opacity: 1;
+        transform: scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+}
+
+@keyframes htmx-bounce-in {
+    from {
+        opacity: 0;
+        transform: scale(0.3);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}

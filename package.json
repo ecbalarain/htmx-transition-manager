@@ -1,9 +1,12 @@
 {
   "name": "htmx-transition-manager",
   "version": "1.0.0",
-  "description": "Declarative CSS transitions for HTMX content swapping",
-  "main": "transition-manager.js",
+  "description": "Declarative CSS transitions for HTMX content swapping - single file, zero dependencies",
+  "main": "htmx-transition-manager.js",
+  "unpkg": "htmx-transition-manager.min.js",
+  "jsdelivr": "htmx-transition-manager.min.js",
   "scripts": {
+    "minify": "npx uglify-js htmx-transition-manager.js -c -m -o htmx-transition-manager.min.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [
@@ -14,7 +17,9 @@
     "css",
     "swap",
     "declarative",
-    "hypermedia"
+    "hypermedia",
+    "single-file",
+    "zero-dependencies"
   ],
   "author": "ecbalarain",
   "license": "MIT",
@@ -30,6 +35,8 @@
     "htmx.org": ">=1.9.0"
   },
   "files": [
+    "htmx-transition-manager.js",
+    "htmx-transition-manager.min.js",
     "transition-manager.js",
     "transitions.css",
     "README.md",

@@ -5,20 +5,27 @@ A lightweight HTMX extension that provides declarative, smooth CSS animations fo
 ## Features
 
 - 🎨 **10+ Built-in Animations** - fade, slide, scale, flip, zoom, collapse, and bounce
-- ⚡ **Zero Dependencies** - Just HTMX and CSS
+- ⚡ **Single File** - No separate CSS file needed! (~13KB unminified, ~8KB minified)
 - 🎯 **Declarative API** - Control transitions with simple HTML attributes
 - 🔄 **Smart Timing** - Waits for exit animations before swapping content
-- 📦 **Tiny** - Less than 2KB minified
+- 📦 **Zero Dependencies** - Just HTMX, nothing else
 - 🎭 **Flexible** - Easy to add custom animations
 
 ## Installation
 
-### CDN
+### CDN (Recommended - Single File!)
 
 ```html
+<!-- HTMX -->
 <script src="https://unpkg.com/htmx.org@2.0.0"></script>
-<script src="path/to/transition-manager.js"></script>
-<link rel="stylesheet" href="path/to/transitions.css">
+
+<!-- Transition Manager - Single file with CSS included! -->
+<script src="https://unpkg.com/htmx-transition-manager"></script>
+```
+
+Or use the minified version (8KB):
+```html
+<script src="https://unpkg.com/htmx-transition-manager/htmx-transition-manager.min.js"></script>
 ```
 
 ### NPM
@@ -27,15 +34,20 @@ A lightweight HTMX extension that provides declarative, smooth CSS animations fo
 npm install htmx-transition-manager
 ```
 
+Then in your JavaScript:
+```javascript
+import 'htmx-transition-manager';
+```
+
 ### Manual
 
-1. Download `transition-manager.js` and `transitions.css`
-2. Include them in your HTML:
+Download `htmx-transition-manager.min.js` from the [releases page](https://github.com/ecbalarain/htmx-transition-manager/releases):
 
 ```html
-<script src="transition-manager.js"></script>
-<link rel="stylesheet" href="transitions.css">
+<script src="path/to/htmx-transition-manager.min.js"></script>
 ```
+
+**No separate CSS file needed!** Styles are automatically injected.
 
 ## Quick Start
 
